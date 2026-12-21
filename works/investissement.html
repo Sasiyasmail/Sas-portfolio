@@ -15,6 +15,22 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400&family=Libre+Baskerville:ital@1&family=Manrope:wght@500&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.tbc{display:inline-block;font-family:var(--f-body);font-size:13px;font-weight:500;letter-spacing:0;line-height:1.3;color:var(--orange);border:1px dashed var(--orange);border-radius:6px;padding:2px 8px;margin-left:4px;vertical-align:middle;background:rgba(255,89,0,.04)}
+.cs-sub{font-size:20px;line-height:1.3;letter-spacing:-.2px;max-width:720px;margin-top:20px}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+.glance div{background:var(--white);border-radius:24px;padding:24px}
+.glance dt{font-weight:700;color:var(--orange);letter-spacing:-.2px}
+.glance dd{margin-top:10px;font-size:18px;line-height:1.35;letter-spacing:-.2px}
+.lead{max-width:860px;margin-top:24px;font-size:18px;line-height:1.45;letter-spacing:-.2px}
+.ins-unused{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.ins div{background:var(--white);border-radius:24px;padding:24px}
+.ins b{display:block;font-family:var(--f-display);font-weight:500;font-size:24px;letter-spacing:-.5px;color:var(--ink);margin-bottom:10px}
+.ins span.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--orange);color:var(--bg);font-weight:700;font-size:14px;margin-bottom:14px}
+.ins p{color:var(--muted);line-height:1.4}
+.stat--s{min-height:200px}
+@media (max-width:809.98px){.glance,.ins-unused{grid-template-columns:1fr}.cs-sub,.lead{font-size:16px}}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -35,70 +51,71 @@
 <main>
   <article class="wrap">
     <h2 class="cs-title" data-appear="up50" data-load>Redesign of an investor dashboard</h2>
-    <h2 class="cs-client" style="font-size:16px;font-weight:400;line-height:1.3" data-appear="up50" data-load>WE DO GOOD</h2>
-    <div class="cs-intro">
-      <mark data-appear="up50" data-load>Product Design</mark>
-      <p data-appear="up50" data-load>Users invest in impactful projects and earn royalties, but the platform lacked visibility into performance and payments, causing confusion, lowering trust, and increasing support requests.<br><br>The project focused on redesigning the investors dashboard to improve transparency, clarity, and long-term engagement.</p>
-    </div>
-    <dl class="cs-meta" data-appear="up50" data-load><div><dt>Client</dt><dd>WE DO GOOD</dd></div><div><dt>Rôle</dt><dd>Product designer</dd></div><div><dt>Industries</dt><dd>Fintech</dd></div><div><dt>Type</dt><dd>B2C</dd></div><div><dt>Date</dt><dd>Feb 2, 2025</dd></div></dl>
+    <p class="cs-sub" data-appear="up50" data-load>Giving impact investors a clear view of their portfolio and royalties.</p>
+    <dl class="cs-meta" data-appear="up50" data-load style="margin-top:60px">
+      <div><dt>Client</dt><dd>WE DO GOOD</dd></div><div><dt>Role</dt><dd>Product designer</dd></div>
+      <div><dt>Industry</dt><dd>Fintech</dd></div><div><dt>Type</dt><dd>B2C</dd></div><div><dt>Timeline</dt><dd>Feb – Jul 2025</dd></div>
+    </dl>
+    <dl class="glance">
+      <div data-appear="up50" data-load><dt>Problem</dt><dd>Investors couldn’t see how their investments performed or when royalties would be paid.</dd></div>
+      <div data-appear="up50" data-load><dt>My role</dt><dd>Product designer, from research to final UI. </dd></div>
+      <div data-appear="up50" data-load><dt>Outcome</dt><dd>−30% support tickets · +12% recurring investors · 4 min average on the dashboard.</dd></div>
+    </dl>
     <div class="cs-img" data-appear="up50" data-load><img src="../assets/media/investor-dashboard-hero-1280.webp" srcset="../assets/media/investor-dashboard-hero-640.webp 640w, ../assets/media/investor-dashboard-hero-1280.webp 1280w, ../assets/media/investor-dashboard-hero-1920.webp 1920w, ../assets/media/investor-dashboard-hero-2048.webp 2048w" sizes="(max-width: 809.98px) calc(100vw - 32px), (max-width: 1199.98px) calc(100vw - 80px), 1288px" width="2048" height="1463" alt="Redesign of an investor dashboard" fetchpriority="high" decoding="async"></div>
-    <p class="cs-caption" data-appear="up50">This is the redesigned dashboard home, showcasing all the investments made by a user, with a focus on their status, whether they have started generating returns, and how much has been earned so far.<br><br>Clicking on the <strong>“View”</strong> CTA opens a dedicated project page with an investment summary, key data and charts, royalty payments, project updates, and essential documents such as the contract.</p>
 
     <section class="cs-sec">
-      <h4 class="h4" data-appear="up50">A Visibility Gap That Hurt Investor Confidence</h4>
-      <div class="stats">
-        <div class="stat" data-appear="up50"><h2>16%</h2><p class="stat__label">Of active users</p><p class="stat__desc">Investors reported frustration due to the lack of project follow-up and insufficient information</p></div>
-        <div class="stat" data-appear="up50"><h2>Top 2</h2><p class="stat__label">Mentioned pain point</p><p class="stat__desc">During user interviews (across dozens of users). The lack of details and update was a big issue </p></div>
-        <div class="stat" data-appear="up50"><h2>2,9/5</h2><p class="stat__label">Average rating</p><p class="stat__desc">for “Clarity and understanding of royalties” the lowest score in the investor feedback survey</p></div>
-      </div>
-      <p class="note">*Survey conducted via a form that collected 300+ responses, along with around ten interviews</p>
+      <h4 class="h4" data-appear="up50">Context and problem</h4>
+      <p class="lead" data-appear="up50">WE DO GOOD lets people invest in impact projects and earn royalties on their revenue. But the dashboard showed what investors had put in, not what happened next: no overview across projects, and no visibility on royalty payments. The result was confusion, lower trust and more support requests.</p>
+      <div class="stats"><div class="stat stat--s" data-appear="up50"><h2>16%</h2><p class="stat__label">of active users</p><p class="stat__desc">were frustrated by the lack of project follow-up</p></div><div class="stat stat--s" data-appear="up50"><h2>#2</h2><p class="stat__label">most-mentioned pain point</p><p class="stat__desc">in interviews: missing details and updates</p></div><div class="stat stat--s" data-appear="up50"><h2>2.9/5</h2><p class="stat__label">for royalty clarity</p><p class="stat__desc">the lowest score in the whole survey</p></div></div>
+      <p class="note">A survey of 300+ investors and around ten interviews</p>
+    </section>
+
+    <section class="cs-sec">
+      <h4 class="h4" data-appear="up50">My role</h4>
+      <p class="lead" data-appear="up50">Product designer from February to July 2025, from research to final designs.</p>
     </section>
 
     <section class="cs-sec faq" data-appear="up50">
-      <h4 class="h4">A structured process for tackling financial challenges</h4>
-      <div class="qa-list">
-          <div class="qa"><button class="qa__top" aria-expanded="false"><span class="qa__plus" aria-hidden="true"></span>Research &amp; Insight Gathering</button><div class="qa__body"><p>Observed how investors navigated project pages and interacted with the financial simulator. We found that information was scattered, slides were excessive, and key financial data was confusing or overlooked.</p></div></div>
-          <div class="qa"><button class="qa__top" aria-expanded="false"><span class="qa__plus" aria-hidden="true"></span>Problem Definition</button><div class="qa__body"><p>Synthesized insights to pinpoint core issues: investors struggled to get a clear overview, financial projections were misunderstood, and the simulator lacked guidance.</p></div></div>
-          <div class="qa"><button class="qa__top" aria-expanded="false"><span class="qa__plus" aria-hidden="true"></span>Design &amp; Prototyping</button><div class="qa__body"><p>Redesigned the page hierarchy, consolidated slides, and created intuitive visualizations for financial data. Added support and guidance to help investors interpret ROI and royalties correctly.  We designed all page variable when public, private, not connected ect.</p></div></div>
-          <div class="qa"><button class="qa__top" aria-expanded="false"><span class="qa__plus" aria-hidden="true"></span>Testing &amp; Validation</button><div class="qa__body"><p>Conducted usability tests and one-look challenges to ensure clarity, comprehension, and engagement. Iterated based on feedback, resulting in higher understanding, longer time on page, and increased likelihood of investment.</p></div></div>
+      <h4 class="h4">Our research strategy</h4>
+      <div class="qa-list"><div class="qa"><button class="qa__top" aria-expanded="false"><span class="qa__plus" aria-hidden="true"></span>A survey to understand the overall experience</button><div class="qa__body"><p>300+ investor answers to measure satisfaction and find the weakest areas of the product.</p></div></div><div class="qa"><button class="qa__top" aria-expanded="false"><span class="qa__plus" aria-hidden="true"></span>Interviews to understand how investors follow their money</button><div class="qa__body"><p>Around ten investors, to see how they track their investments day to day and where they get stuck.</p></div></div><div class="qa"><button class="qa__top" aria-expanded="false"><span class="qa__plus" aria-hidden="true"></span>An experience map to see the full journey</button><div class="qa__body"><p>Every step after investing, with what investors think, do and feel, to spot where they lose track.</p></div></div>
       </div>
-      <figure><img src="../assets/media/investor-dashboard-experience-map-1368.webp" srcset="../assets/media/investor-dashboard-experience-map-1368.webp 1368w" sizes="(max-width: 809.98px) calc(100vw - 80px), (max-width: 1199.98px) 45vw, 584px" width="1368" height="1170" alt="" loading="lazy" decoding="async"><figcaption>Experience map</figcaption></figure>
+      <figure><img src="../assets/media/investor-dashboard-experience-map-1368.webp" srcset="../assets/media/investor-dashboard-experience-map-1368.webp 1368w" sizes="(max-width: 809.98px) calc(100vw - 80px), (max-width: 1199.98px) 45vw, 584px" width="1368" height="1170" alt="" loading="lazy" decoding="async"><figcaption>Experience map of the investor journey</figcaption></figure>
     </section>
 
     <section class="cs-sec">
-      <h4 class="h4" data-words="0.06">Key takeaways from our research</h4>
-      <div class="insights"><p data-appear="up50"><strong>Insight 1:</strong> The old dashboard lacked a clear overview for multi-project investors, forcing them to check each project individually for updates.</p><p data-appear="up50"><strong>Insight 2: </strong>Investors did not understand their royalty flow and lacked visibility on delayed or missing payments.</p><p data-appear="up50"><strong>Problem:</strong> The platform didn’t scale for investors with multiple projects, limiting usability and financial clarity. Our main improvement was making tracking effortless.</p></div>
-      
+      <h4 class="h4" data-words="0.06">Two insights shaped the design</h4>
+      <div class="insights">
+        <p data-appear="up50"><strong>Insight 1 — No overview:</strong> investors with several projects had to open each one to find updates.</p>
+        <p data-appear="up50"><strong>Insight 2 — Royalties were a black box:</strong> no visibility on delayed or missing payments.</p>
+      </div>
       <div class="wide-img" data-appear="up50"><img src="../assets/media/investor-dashboard-research-1280.webp" srcset="../assets/media/investor-dashboard-research-640.webp 640w, ../assets/media/investor-dashboard-research-1280.webp 1280w, ../assets/media/investor-dashboard-research-1920.webp 1920w, ../assets/media/investor-dashboard-research-2576.webp 2576w" sizes="(max-width: 809.98px) calc(100vw - 32px), (max-width: 1199.98px) calc(100vw - 80px), 1288px" width="4096" height="1862" alt="" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="cs-sec">
-      <h4 class="h4" data-appear="up50">A new investment dashboard for efficient and effortless tracking</h4>
+      <h4 class="h4" data-appear="up50">Solution</h4>
+      <p class="lead" data-appear="up50">Each design answers one insight.</p>
       <div class="features">
         <div class="feature feature--a" data-appear="up50">
-          <div class="feature__text"><h3 class="hl">We created a <em>structured overview of all investments with clear</em> financial summaries, project statuses, and at-a-glance royalty tracking.</h3><p>This new overview helps investors immediately understand how their portfolio is performing, which projects are active, and where payments stand without digging into multiple pages.</p></div>
+          <div class="feature__text"><h3 class="hl">1 · A <em>portfolio overview</em></h3><p>All investments, statuses and royalties on one screen, so investors see how their portfolio performs without opening each project.</p></div>
           <div class="feature__media"><img src="../assets/media/investor-dashboard-overview-1124.webp" srcset="../assets/media/investor-dashboard-overview-640.webp 640w, ../assets/media/investor-dashboard-overview-1124.webp 1124w" sizes="(max-width: 809.98px) calc(100vw - 32px), (max-width: 1199.98px) 46vw, 644px" width="1124" height="1200" alt="" loading="lazy" decoding="async"></div>
         </div>
         <div class="feature feature--b" data-appear="up50">
           <div class="feature__media"><img src="../assets/media/investor-dashboard-royalties-1124.webp" srcset="../assets/media/investor-dashboard-royalties-640.webp 640w, ../assets/media/investor-dashboard-royalties-1124.webp 1124w" sizes="(max-width: 809.98px) calc(100vw - 32px), (max-width: 1199.98px) 46vw, 644px" width="1124" height="1200" alt="" loading="lazy" decoding="async"></div>
-          <div class="feature__text"><h3 class="hl">We <em>redesigned the royalty detail view</em> to include payment history, delays, and upcoming expected payments, alongside project progress indicators.</h3><p>Investors can now see which project royalties have been paid, what’s pending, and why, increasing transparency and reducing support requests.</p></div>
+          <div class="feature__text"><h3 class="hl">2 · A clear <em>royalty view</em></h3><p>Payment history, delays and upcoming payments, so investors see what is paid, what is pending, and why.</p></div>
         </div>
       </div>
     </section>
 
     <section class="cs-sec">
-      <h4 class="h4" data-appear="up50">Redesign key results</h4>
-      <div class="stats">
-        <div class="stat" data-appear="up50"><h2>-30%</h2><p class="stat__label">Support tickets</p><p class="stat__desc">Significant reduction in investor support requests related to royalties</p></div>
-        <div class="stat" data-appear="up50"><h2>4min</h2><p class="stat__label">Average time on the dashboard</p><p class="stat__desc">Higher engagement and less confusion among multi-project investors</p></div>
-        <div class="stat" data-appear="up50"><h2>+12%</h2><p class="stat__label">Reccuring investors</p><p class="stat__desc">Improved investor confidence in long-term investments and project tracking</p></div>
-      </div>
+      <h4 class="h4" data-appear="up50">Results</h4>
+      <div class="stats"><div class="stat stat--s" data-appear="up50"><h2>−30%</h2><p class="stat__label">support tickets</p><p class="stat__desc">royalty-related requests from investors</p></div><div class="stat stat--s" data-appear="up50"><h2>+12%</h2><p class="stat__label">recurring investors</p><p class="stat__desc">more investors made a new investment</p></div><div class="stat stat--s" data-appear="up50"><h2>4 min</h2><p class="stat__label">average time on the dashboard</p><p class="stat__desc">investors with several projects stay and explore</p></div></div>
+      
     </section>
 
     <section class="cs-sec concl">
-      <h4 class="h4" data-appear="up50">Conclusion</h4>
-      <p data-appear="up50">This project strengthened my ability to design for <strong>financial clarity and long term user trust</strong>.<br>I learned how to translate complex financial mechanisms into intuitive visual experiences.<br>It also deepened my collaboration with developers around data visualization and real-world constraints.<br><br></p>
-      <div class="concl__img1" data-appear="up50"><img src="../assets/media/investor-dashboard-final-1-1280.webp" srcset="../assets/media/investor-dashboard-final-1-640.webp 640w, ../assets/media/investor-dashboard-final-1-1280.webp 1280w, ../assets/media/investor-dashboard-final-1-1920.webp 1920w, ../assets/media/investor-dashboard-final-1-2576.webp 2576w" sizes="(max-width: 809.98px) calc(100vw - 32px), (max-width: 1199.98px) calc(100vw - 80px), 1288px" width="3556" height="4096" alt="" loading="lazy" decoding="async"></div><div class="concl__img2" data-appear="up50"><img src="../assets/media/investor-dashboard-final-2-1280.webp" srcset="../assets/media/investor-dashboard-final-2-640.webp 640w, ../assets/media/investor-dashboard-final-2-1280.webp 1280w, ../assets/media/investor-dashboard-final-2-1920.webp 1920w, ../assets/media/investor-dashboard-final-2-2576.webp 2576w" sizes="(max-width: 809.98px) calc(100vw - 32px), (max-width: 1199.98px) calc(100vw - 80px), 1288px" width="4096" height="2676" alt="" loading="lazy" decoding="async"></div>
+      <h4 class="h4" data-appear="up50">What I learned</h4>
+      <p class="lead" data-appear="up50">How to design for financial clarity: turning royalty mechanics into visuals people understand at a glance, and working with developers within real data constraints.</p>
+      <div class="concl__img2" data-appear="up50" style="margin-top:40px"><img src="../assets/media/investor-dashboard-final-2-1280.webp" srcset="../assets/media/investor-dashboard-final-2-640.webp 640w, ../assets/media/investor-dashboard-final-2-1280.webp 1280w, ../assets/media/investor-dashboard-final-2-1920.webp 1920w, ../assets/media/investor-dashboard-final-2-2576.webp 2576w" sizes="(max-width: 809.98px) calc(100vw - 32px), (max-width: 1199.98px) calc(100vw - 80px), 1288px" width="4096" height="2676" alt="" loading="lazy" decoding="async"></div>
     </section>
 
     <nav class="cs-links" aria-label="Case studies"><a href="../works.html">← Back to All Works</a><a class="next" href="intention.html">Building an intention management tool →</a></nav>
