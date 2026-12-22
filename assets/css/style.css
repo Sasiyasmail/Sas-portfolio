@@ -17,11 +17,12 @@
   --navy: #001666;
   --dark: #1F1A18;
   --ease: cubic-bezier(.16, 1, .3, 1);
-  --f-display: "Switzer", "Switzer Placeholder", sans-serif;
-  --f-body: "DM Sans", "DM Sans Placeholder", sans-serif;
-  --f-serif: "Libre Baskerville", "Libre Baskerville Placeholder", serif;
-  --f-alt: "Manrope", "Manrope Placeholder", sans-serif;
-  --f-inter: "Inter", "Inter Placeholder", sans-serif;
+  --f-display: "Instrument Serif", serif;
+  --f-body: "Instrument Sans", sans-serif;
+  --f-serif: "Instrument Serif", serif;
+  --f-title: "Instrument Serif", serif;
+  --f-alt: "Instrument Sans", sans-serif;
+  --f-inter: "Instrument Sans", sans-serif;
   --side: 76px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -146,7 +147,7 @@ strong { font-weight: 700; }
 .card--works .card__sum { margin-top: 14px; }
 
 /* ---------- Case study ---------- */
-.cs-title { padding-top: 100px; font-family: var(--f-display); font-weight: 500; font-size: 64px; line-height: 1.2; letter-spacing: -2px; color: var(--orange); max-width: 734px; }
+.cs-title { padding-top: 100px; font-family: var(--f-title); font-weight: 400; font-size: 80px; line-height: 1.05; letter-spacing: -1px; color: var(--orange); max-width: 734px; }
 .cs-client { color: var(--client); margin-top: 6px; max-width: 902px; }
 .cs-intro { display: grid; grid-template-columns: 408px 1fr; gap: 20px; margin-top: 73px; }
 .cs-intro mark { justify-self: start; align-self: start; background: var(--orange); color: var(--bg); font-weight: 500; line-height: 24px; padding: 6px 12px 7px; border-radius: 20px; }
@@ -308,7 +309,7 @@ strong { font-weight: 700; }
   .page-head h1 { font-size: 42px; letter-spacing: -1px; }
   .page-head p { font-size: 16px; }
   .works-cards { margin-top: 60px; }
-  .cs-title { padding-top: 0; font-size: 32px; letter-spacing: -2px; }
+  .cs-title { padding-top: 0; font-size: 44px; letter-spacing: -0.5px; }
   .cs-client { margin-top: 6px; }
   .cs-intro { margin-top: 24px; gap: 23px; }
   .cs-intro p { font-size: 16px; line-height: 1.2; }
@@ -338,3 +339,24 @@ strong { font-weight: 700; }
   .nf h1 { font-size: 42px; letter-spacing: -1px; }
   .nf p { font-size: 16px; }
 }
+
+/* Headings: Instrument Serif (single weight), body: Instrument Sans */
+h1, h2, h3, h4, .h4, .title-c, .hero h1, .skill__head h3, .contact h3, .page-head h1, .stat h2, .hl, .cs-links a, .nf h1,
+.ins b, .review__title, .review__notes b, .cs-title, .card-project__title, .card__title {
+  font-family: var(--f-display) !important; font-weight: 400 !important; letter-spacing: -0.01em !important; font-size-adjust: 0.5;
+}
+.cs-title { font-size-adjust: none; letter-spacing: -0.5px !important; }
+
+.logo__mark { display: block; height: 50px; width: auto; }
+.footer .logo__mark { height: 56px; }
+@media (max-width: 809.98px) { .logo__mark { height: 42px; } }
+
+/* Dot-matrix lilies beside the hero title */
+.lily { position: absolute; top: 10px; width: 340px; height: 476px; z-index: 2; touch-action: pan-y; opacity: 0; animation: lilyIn 1.2s .5s ease-out forwards; }
+.lily--l { left: 0; }
+.lily--r { right: -20px; top: 20px; }
+.hero h1, .hero__p, .hero .arc { z-index: 1; }
+@keyframes lilyIn { to { opacity: 1; } }
+@media (max-width: 1199.98px) { .lily { width: 230px; height: 322px; top: 110px; } .lily--r { right: -10px; top: 120px; } }
+@media (max-width: 809.98px) { .lily { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lily { animation: none; opacity: 1; } }
