@@ -143,3 +143,29 @@
   /* Current year */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
+
+/* Count-up for stat numbers (73%, +35%, −30%, 1 994€ …) when they scroll into view */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = [].slice.call(document.querySelectorAll('.stat h2')).filter(function (h) { return /\d/.test(h.textContent) && h.children.length === 0; });
+  if (!els.length || !('IntersectionObserver' in window)) return;
+  els.forEach(function (h) {
+    var t = h.textContent, m = t.match(/^(\D*?)(\d[\d\s.,]*)(.*)$/);
+    if (!m) return;
+    var raw = m[2].trim(), n = parseFloat(raw.replace(/\s/g, '').replace(',', '.'));
+    if (isNaN(n)) return;
+    h.dataset.pre = m[1]; h.dataset.suf = m[3]; h.dataset.n = n; h.dataset.dec = (raw.split(/[.,]/)[1] || '').length; h.dataset.sp = /\s/.test(raw) ? 1 : 0;
+    h.style.minWidth = h.offsetWidth + 'px';
+    h.textContent = m[1] + '0' + m[3];
+  });
+  var fmt = function (v, d, sp) { var s = v.toFixed(d); if (sp == 1) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'); return s; };
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      var h = e.target, n = +h.dataset.n, d = +h.dataset.dec, t0 = performance.now(), dur = 1400;
+      (function step(now) { var p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 3);
+        h.textContent = h.dataset.pre + fmt(n * k, d, h.dataset.sp) + h.dataset.suf; if (p < 1) requestAnimationFrame(step); })(t0);
+    });
+  }, { threshold: .6 });
+  els.forEach(function (h) { if (h.dataset.n) io.observe(h); });
+})();

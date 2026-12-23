@@ -289,60 +289,90 @@
     var data = g.getImageData(0, 0, 600, 840).data;
     var scale = Math.min(W / 300, H / 420);
     var ox = (W - 300 * scale) / 2, oy = (H - 420 * scale) / 2;
-    var step = Math.max(2, 2.1 * scale);          // dot pitch in CSS px
-    var dots = [];
-    for (var y = 0, r = 0; y < H; y += step, r++) {
-      for (var x = 0, c = 0; x < W; x += step, c++) {
-        // average the darkness over the whole cell (no aliasing on thin lines)
+    var step = Math.max(2.4, 2.5 * scale);        // dot pitch in CSS px: a touch airier
+    var dots = [], R1 = rnd(11 + (cv.hasAttribute('data-flip') ? 7 : 0));
+    // pass 1: darkness of every cell
+    var cols = Math.ceil(W / step), rows = Math.ceil(H / step), A = new Float32Array(cols * rows);
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var x = c * step, y = r * step;
         var x0 = Math.floor((x - step / 2 - ox) / scale * 2), y0 = Math.floor((y - step / 2 - oy) / scale * 2);
         var cs = Math.max(1, Math.round(step / scale * 2)), sum = 0, cnt = 0;
         for (var yy = y0; yy < y0 + cs; yy++) { if (yy < 0 || yy >= 840) continue;
           for (var xx = x0; xx < x0 + cs; xx++) { if (xx < 0 || xx >= 600) continue; sum += data[(yy * 600 + xx) * 4 + 3]; cnt++; } }
-        if (!cnt) continue;
-        var a = Math.min(1, Math.pow(sum / cnt / 255, 1.2) * 1.15);
-        var th = (BAYER[(r % 4) * 4 + (c % 4)] + 0.5) / 16;
-        if (a > 0.45 || a > th * 0.85) {
-          var rad = step * (0.12 + 0.42 * Math.sqrt(a));
-          dots.push({ hx: x, hy: y, x: x, y: y, vx: 0, vy: 0, r: rad });
+        A[r * cols + c] = cnt ? Math.min(1, Math.pow(sum / cnt / 255, 1.15) * 1.2) : 0;
+      }
+    }
+    function at(r, c) { return r < 0 || c < 0 || r >= rows || c >= cols ? 0 : A[r * cols + c]; }
+    // pass 2: dots, with the outlines (where darkness changes fast) drawn darker and fuller
+    for (var r2 = 0; r2 < rows; r2++) {
+      for (var c2 = 0; c2 < cols; c2++) {
+        var a = A[r2 * cols + c2];
+        var edge = Math.max(Math.abs(at(r2, c2 - 1) - at(r2, c2 + 1)), Math.abs(at(r2 - 1, c2) - at(r2 + 1, c2)),
+          Math.abs(at(r2 - 1, c2 - 1) - at(r2 + 1, c2 + 1)) * 0.8, Math.abs(at(r2 - 1, c2 + 1) - at(r2 + 1, c2 - 1)) * 0.8);
+        var isEdge = edge > 0.32 && a > 0.12;
+        var th = (BAYER[(r2 % 4) * 4 + (c2 % 4)] + 0.5) / 16;
+        if (isEdge || a > 0.45 || a > th * 0.85) {
+          var x2 = c2 * step, y2 = r2 * step;
+          var rad = step * (isEdge ? Math.min(0.5, 0.3 + 0.35 * Math.sqrt(a)) : 0.14 + 0.4 * Math.sqrt(a));
+          var tone = isEdge ? 0 : a > 0.78 ? 0 : a > 0.55 ? 1 : a > 0.32 ? 2 : 3;
+          var sx = x2 + (R1() - 0.5) * W * 1.1, sy = y2 + (R1() - 0.2) * H * 0.9;
+          dots.push({ hx: x2, hy: y2, x: sx, y: sy, vx: 0, vy: 0, r: rad, t: tone,
+            delay: 150 + (1 - y2 / H) * 900 + R1() * 350, ph: R1() * 6.28 });
         }
       }
     }
-    return { cv: cv, ctx: cv.getContext('2d'), dpr: dpr, W: W, H: H, dots: dots, px: -9999, py: -9999, running: false };
+    return { cv: cv, ctx: cv.getContext('2d'), dpr: dpr, W: W, H: H, dots: dots, px: -9999, py: -9999,
+      flip: cv.hasAttribute('data-flip'), t0: performance.now(), visible: true, running: false };
   }
 
-  var ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#1a1a1a';
+  var css = getComputedStyle(document.documentElement);
+  var INK = '#431407', ORANGE = (css.getPropertyValue('--orange').trim() || '#FF5900');
+  // four tones from ink to a warm terracotta, plus orange for dots the pointer has stirred
+  var TONES = ['rgba(67,20,7,1)', 'rgba(92,34,14,.92)', 'rgba(140,58,24,.8)', 'rgba(196,96,52,.62)'];
 
   function draw(s) {
     var c = s.ctx; c.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
-    c.clearRect(0, 0, s.W, s.H); c.fillStyle = ink;
-    c.beginPath();
-    for (var i = 0; i < s.dots.length; i++) {
-      var d = s.dots[i]; c.moveTo(d.x + d.r, d.y); c.arc(d.x, d.y, d.r, 0, 6.2832);
+    c.clearRect(0, 0, s.W, s.H);
+    for (var k = 0; k < 5; k++) {
+      c.beginPath();
+      for (var i = 0; i < s.dots.length; i++) {
+        var d = s.dots[i], stirred = d.heat > 0.35;
+        if ((stirred ? 4 : d.t) !== k) continue;
+        var rr = d.r * (1 + (d.heat || 0) * 0.3);
+        c.moveTo(d.x + rr, d.y); c.arc(d.x, d.y, rr, 0, 6.2832);
+      }
+      c.fillStyle = k === 4 ? ORANGE : TONES[k]; c.fill();
     }
-    c.fill();
   }
 
-  var R = 70;
-  function tick(s) {
-    var moving = false;
+  var R = 72;
+  function tick(s, now) {
+    var el = now - s.t0, sway = reduce ? 0 : 1;
     for (var i = 0; i < s.dots.length; i++) {
       var d = s.dots[i];
+      if (el < d.delay) continue;
+      // idle: a slow breeze, stronger towards the flower heads than at the stem
+      var lift = 1 - d.hy / s.H;
+      var tx = d.hx + sway * Math.sin(now * 0.0011 + d.hy * 0.011) * 3.2 * lift;
+      var ty = d.hy + sway * Math.cos(now * 0.0009 + d.hx * 0.013 + d.ph * 0.15) * 1.4 * lift;
       var dx = d.x - s.px, dy = d.y - s.py, dist = Math.sqrt(dx * dx + dy * dy);
       if (dist < R && dist > 0.01) {
-        var f = (1 - dist / R); f = f * f * 4.2;
-        d.vx += dx / dist * f + (Math.random() - 0.5) * 0.6;
-        d.vy += dy / dist * f + (Math.random() - 0.5) * 0.6;
+        var f = (1 - dist / R); f = f * f * 4.6;
+        d.vx += dx / dist * f + (Math.random() - 0.5) * 0.7;
+        d.vy += dy / dist * f + (Math.random() - 0.5) * 0.7;
+        d.heat = Math.min(1, (d.heat || 0) + f * 0.22);
       }
-      d.vx += (d.hx - d.x) * 0.045; d.vy += (d.hy - d.y) * 0.045;
-      d.vx *= 0.86; d.vy *= 0.86;
+      d.vx += (tx - d.x) * 0.05; d.vy += (ty - d.y) * 0.05;
+      d.vx *= 0.85; d.vy *= 0.85;
       d.x += d.vx; d.y += d.vy;
-      if (Math.abs(d.vx) + Math.abs(d.vy) > 0.02 || Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy) > 0.1) moving = true;
+      if (d.heat) d.heat = Math.max(0, d.heat - 0.018);
     }
     draw(s);
-    if (moving || s.inside) requestAnimationFrame(function () { tick(s); });
+    if (s.visible && !reduce) requestAnimationFrame(function (t) { tick(s, t); });
     else s.running = false;
   }
-  function kick(s) { if (!s.running) { s.running = true; requestAnimationFrame(function () { tick(s); }); } }
+  function kick(s) { if (!s.running) { s.running = true; requestAnimationFrame(function (t) { tick(s, t); }); } }
 
   var LILY = new Image();
   var states = [];
@@ -350,21 +380,24 @@
     states = [];
     canvases.forEach(function (cv) {
       var s = build(cv); if (!s) return;
-      states.push(s); draw(s);
-      if (reduce) return;
-      var host = cv;
-      host.addEventListener('pointermove', function (e) {
-        var b = cv.getBoundingClientRect(); s.px = e.clientX - b.left; s.py = e.clientY - b.top; s.inside = true; kick(s);
+      states.push(s);
+      if (reduce) { s.dots.forEach(function (d) { d.x = d.hx; d.y = d.hy; }); draw(s); return; }
+      cv.addEventListener('pointermove', function (e) {
+        var b = cv.getBoundingClientRect();
+        s.px = s.flip ? b.right - e.clientX : e.clientX - b.left; s.py = e.clientY - b.top;
       });
-      host.addEventListener('pointerleave', function () { s.inside = false; s.px = s.py = -9999; kick(s); });
+      cv.addEventListener('pointerleave', function () { s.px = s.py = -9999; });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es.forEach(function (en) { s.visible = en.isIntersecting; if (s.visible) kick(s); }); }).observe(cv);
+      } else kick(s);
     });
   }
-  var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () {
+  var rt, lastW = innerWidth;
+  window.addEventListener('resize', function () { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(function () {
+    states.forEach(function (s) { s.visible = false; });
     canvases.forEach(function (cv) { var n = cv.cloneNode(false); cv.parentNode.replaceChild(n, cv); });
     canvases = document.querySelectorAll('canvas.lily'); init();
   }, 200); });
-  // shading map of the lilies, made from a photo (alpha = how dark)
   var src = canvases[0].getAttribute('data-src');
   LILY.onload = function () { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); };
   LILY.src = src;
